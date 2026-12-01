@@ -12,7 +12,7 @@ Read first:
 
 ## Usage
 ```
-USAGE: /kiit:vcs-pr [type] [--base-branch <branch>] [--draft]
+USAGE: /kiit:vcs-pr [type] [--base-branch <branch>] [--draft] [--partial]
 
   Create a pull request from the current branch, with a title in the team's format.
 
@@ -25,11 +25,13 @@ ARGUMENTS:
 FLAGS:
   [--base-branch <branch>]  : Optional : the branch to merge into, for this run only
   [--draft]          : Optional : open it as a draft
+  [--partial]        : Optional : the PR is part of the ticket: link it, don't close it
 
 
 EXAMPLES:
   /kiit:vcs-pr
   /kiit:vcs-pr docs --draft
+  /kiit:vcs-pr --partial
 ```
 
 ## Steps
@@ -47,6 +49,7 @@ EXAMPLES:
    - Check it with `core/scripts/check-format.sh`. It fails: fix, check again
 7. Write the body, link the ticket, and create the PR (core/content/pull-request.md).
    - Add `--draft` when asked
+   - `--partial`: write `Refs`, not `Fixes`, so merging does not close the ticket
 8. Print the PR URL.
 
 ## Rules
