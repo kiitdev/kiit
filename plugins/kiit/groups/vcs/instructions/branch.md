@@ -37,12 +37,15 @@ EXAMPLES:
 1. Help check: print Usage and stop (core/content/cli.md).
 2. Find the workspace, and read effective `standards.vcs` (core/config/config.md).
 3. Read the arguments (core/content/cli.md): type, ticket or name, `--base-branch`.
-4. Infer a missing type from the ticket, else from the name.
+4. Choose the project (core/config/config.md, Choosing the project).
+   - Print it: `project: kiit (ticket URL)`
+   - None: ask which, and list the project names. Never guess
+5. Infer a missing type from the ticket, else from the name.
    - A ticket: read `core/content/tickets.md` first
    - Print what was inferred: `type: fix (label: bug)`
    - Nothing fits: `error: cannot infer type`, then `valid: {types}`, and stop
-5. Create the branch (core/content/branch.md): base, name, fetch, checkout.
-6. Print the branch name and its base. The first push is `git push -u origin {name}`.
+6. Create the branch (core/content/branch.md): base, name, fetch, checkout.
+7. Print the branch name and its base. The first push is `git push -u origin {name}`.
 
 ## Rules
 1. The rules of core/content/branch.md apply. Never push, commit or reset.

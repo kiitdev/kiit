@@ -11,8 +11,7 @@ How `begin` and `go` identify the change. The arguments are `[project] [type] {t
    - A bare number needs a project: the one given, else the one you are in
    - Nothing could be read: infer nothing
 4. Infer what is missing. Arguments always win.
-   - Project: the one whose ticket system and repo match the URL, else the one you are in,
-     which is the project whose `path` holds the working directory
+   - Project: choose it (core/config/config.md, Choosing the project)
    - Else the project the ticket names, as a project name or alias
    - Type: from the ticket (core/content/tickets.md, infer the type)
 5. The type list and aliases are the effective `standards.vcs` `types` and `aliases`.
