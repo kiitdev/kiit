@@ -139,7 +139,7 @@ USAGE: /kiit:flow-go [project] [type] {ticket|description}
 | # | Lede | Status | Description | Example |
 |---|---|---|---|---|
 | 12 | Instructions order | decided | The instructions file `groups/{group}/instructions/{name}.md` has no frontmatter. Its parts come in this order: title and one-line purpose, `Read first:`, `## Usage`, `## Steps`, `## Rules`. `Read first:` is a list of files, one path per line, as paths under `groups/`. Step 1 is the help check, which prints Usage and stops without reading anything. After it, the model reads every file in the `Read first:` list before the next step. | `# vcs-branch`, then `Read first:`, then `- core/content/cli.md` and `- vcs/content/formats.md` on separate lines, then `## Usage` |
-| 13 | Frontmatter fields | decided | Fields are in the entry point `SKILL.md` only. Required: `description`, `argument-hint` (the arguments part of the Usage line, kept to match it by hand), `order` (position in its group) and `disable-model-invocation: true` (only the user can start the skill, Claude cannot). Optional: `allowed-tools`, a Claude Code field that skips the prompt for a single command that matches a listed rule. In testing it did not cover `cd` before git, `git -C`, loops or `$(...)`, or reads outside the working directory. Other commands may prompt too. It is documented to apply only to the turn that runs the skill (not tested here). Use it for read-only commands and the plugin's own scripts. It does not block anything. | `order: 1`, `allowed-tools: Bash(git diff:*)` |
+| 13 | Frontmatter fields | decided | Fields are in the entry point `SKILL.md` only. Required: `description`, `argument-hint` (the arguments part of the Usage line, kept to match it by hand), `order` (position in its group) and `disable-model-invocation: true` (only the user can start the skill, Claude cannot). Optional: `allowed-tools`, a Claude Code field that skips the prompt for a single command that matches a listed rule. In testing it did not cover `cd` before git, `git -C`, loops or `$(...)`, or reads outside the working directory. Other commands may prompt too. It is documented to apply only to the turn that runs the skill. A skill that stops to ask a question is reported to lose it, so the commands after the answer may prompt. Not tested here. Use it for read-only commands and the plugin's own scripts. It does not block anything. | `order: 1`, `allowed-tools: Bash(git diff:*)` |
 | 14 | Purpose versus Usage line | decided | The purpose line is for file readers. The Usage line is what `--help` prints. | purpose: "Designs and implements nothing." Usage: "Create a work item." |
 | 15 | Template section | decided | A skill that is the only one to write a file puts `## Template` in its instructions, between Steps and Rules. A template that two or more skills write goes in the group's `content/`, and those skills list it under `Read first:`. | `_research.md`: only `research` writes it, so `## Template` in `groups/flow/instructions/research.md`. `01-change.md`: `begin` and `go` write it, so `groups/flow/content/templates.md` |
 | 16 | Named extra sections | decided | Extra sections go after Steps, and Steps must point to each one. | `## Checks` in `flow-verify`, referenced from step 3 |
@@ -194,6 +194,7 @@ what the flow skills use                      review = { baseline: "standards", 
 | 23 | Who writes it | decided | `init` is a global skill with its instructions in `core`. It writes `tickets` and `projects`, and no `resources` or defaults. It infers what it can, such as projects from the git repos and a ticket system's type and owner from the remote (read-only git), and asks only for a confirmation, or for the ticket system of a project that has none. Resources are added by users. Developers edit `kiit.json` themselves to change their own settings, now and then. Every other skill only reads it. | `init` adds a project, and a developer sets `groups.flow.review` by hand |
 | 24 | No secrets | decided | `kiit.json` holds no tokens or passwords, because it can be committed. It names where a secret comes from, never the secret. This covers every `url`. | a ticket system entry has a `url`, not a token |
 | 52 | Overrides don't break skills | decided | A setting or a pointer is added only where a workspace can change it without breaking another skill. A file other skills read keeps its shape. A path is relative to the file that holds it: the workspace root in `kiit.json`, the groups folder in a plugin file. No `..` and no absolute path. | `standards.writing.guide` can be swapped. `03-phases.md` can't |
+| 55 | Type names | decided | The one list is `standards.vcs.types`, with `aliases`. Every group that needs a type reads the effective value as data, and never keeps its own list. A type list in a Usage block shows the defaults. | `go` and `begin` read the effective list, and their Usage lists `feat fix build ...` as defaults |
 
 ## CLI feel
 
@@ -228,7 +229,7 @@ Next: /kiit:flow-verify
 
 | # | Lede | Status | Description | Example |
 |---|---|---|---|---|
-| 25 | Man-page Usage block | decided | Caps headers, two blank lines between sections, colons aligned. | `USAGE:`, `ARGUMENTS:`, `EXAMPLES:` |
+| 25 | Man-page Usage block | decided | Caps headers, two blank lines between sections, colons aligned. Examples live in the Usage block, under `EXAMPLES:`. The front matter has no `examples` field, and unknown fields are ignored. | `USAGE:`, `ARGUMENTS:`, `EXAMPLES:` |
 | 26 | Argument notation | decided | `{x}` is required and `[x]` is optional. Each line reads `name : Required\|Optional : description`. It documents the arguments for people and for `help`, and is not a strict parser, since the model also reads the user's wording. | `[type]  : Optional : feat fix build ...` |
 | 27 | Help handling | decided | `help`, `-h`, `-help` and `--help` print the Usage block and stop. The check is step 1 of every skill (item 12), so nothing else is read first. | `/kiit:flow-go --help` |
 | 28 | Error format | decided | `error: {what}`, then `valid: {choices}` when the set is fixed. | `error: cannot infer type` / `valid: feat fix ...` |
@@ -290,8 +291,8 @@ verify: lint pass
 
 | # | Lede | Status | Description | Example |
 |---|---|---|---|---|
-| 38 | Decide or ask | todo | Decide when the choice is reversible and inside the change. Ask when it changes the result or cannot be undone. Whatever a skill decides, it prints in one line, so the user can step in. A skill that is told not to ask records the assumption instead. | `project: api, type: fix, anchor: ...` is printed. An ambiguous project is asked |
-| 39 | Honest reporting | todo | A failed check is failed, a skipped check is skipped, and "no check found" is never a pass. | `no check found` |
+| 38 | Decide or ask | decided | Decide when the choice is reversible and inside the change. Ask when it changes the result or cannot be undone. Whatever a skill decides, it prints in one line, so the user can step in. A skill that is told not to ask records the assumption instead. A skill that only writes a plan, such as `design`, settles unclear points itself and records each one as an assumption. | `project: api, type: fix, anchor: ...` is printed. An ambiguous project is asked |
+| 39 | Honest reporting | decided | A failed check is failed, a skipped check is skipped, and "no check found" is never a pass. A report gives each check and its result, and a run that stops says which step stopped it. | `narrow check: no check found`, `lint: skipped` |
 | 43 | Shell calls | decided | A skill runs one command per call where it can, and avoids what prompted in testing: `git -C`, loops and `$(...)`. `cd` goes in its own call. Files are read with the Read tool. The rules are in `core/content/shell.md`. | `cd {project path}`, then `git branch --list ...` as a separate call |
 
 ## Branding and wording
@@ -314,7 +315,6 @@ Start with solid defaults, make them yours.
 | Items | Conflict |
 |---|---|
 | S1 in `SECURITY.md` and `update-1` item 6 | No git writes, against a `vcs` group that creates branches |
-| 38 and `update-1` item 5 | Decide or ask, against `flow-design` step 7 saying not to ask |
 
 ## Ideas for later
 

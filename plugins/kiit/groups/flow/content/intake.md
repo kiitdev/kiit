@@ -25,4 +25,5 @@ How `begin` and `go` identify the change. The arguments are `[project] [type] {t
    - Show each value and its source, such as `type: fix (label: bug)`
    - Ask the user to confirm or correct it, and wait
    - Skip this for a GitHub issue of the project the working directory is in
+   - With `--auto`, print each value and its source, and go on. Never ask
 9. Check the project path exists: `ls -d {path}` as one call, from the workspace root.
