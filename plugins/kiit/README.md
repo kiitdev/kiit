@@ -161,6 +161,7 @@ Takes a change from a ticket to a pull request, in one of three modes. **Fast** 
 2. **Changing a design.** `/kiit:flow-revise` is the only command that changes one, and it records the change.
 3. **Focus.** Add `/kiit:flow-research` and `/kiit:flow-review` for risky or unclear work.
 4. **Picking up later.** `/kiit:flow-resume` reads a work item and continues where it stopped.
+5. **Auto.** `/kiit:flow-go --auto` also creates the branch, commits, pushes and opens the pull request. It asks nothing: it prints what it inferred and goes on. GitHub only.
 
 ### core
 
