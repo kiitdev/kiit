@@ -48,7 +48,7 @@ EXAMPLES:
    - None: create it (flow/content/work-item.md), and read flow/content/templates.md
    - A match with only `01-change.md` and `_history.md`: reuse it, and say which
    - A match with `02-design.md`: hand off (flow/content/work-item.md)
-   - A bare `go` after a `begin` finds that item this way
+   - `go` with the same ticket after a `begin` finds that item this way
 6. Read what the change needs: the project's `CLAUDE.md` and `AGENTS.md`, the code it
    touches, and the build, test and lint commands.
 7. Find an anchor if `01-change.md` names none: one existing example of the kind.

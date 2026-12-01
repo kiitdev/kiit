@@ -24,4 +24,7 @@ branch or PR title, which is in the standards (`core/content/formats.md`).
    - Ignore case, and ignore a `(scope)` after the type
 2. Else a label: bug = fix, enhancement or feature = feat, documentation = docs.
 3. Apply the effective type `aliases` to the result, such as `feature` to `feat`.
-4. The result must be in the effective type list. If not, infer nothing, and ask.
+4. Steps 1 and 2 found nothing: read the title and body, and pick the closest type.
+   - Print the source: `type: feat (inferred from the title)`
+   - Two types equally likely, or none: infer nothing
+5. The result must be in the effective type list. If not, infer nothing, and ask.
