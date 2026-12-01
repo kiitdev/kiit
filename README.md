@@ -39,21 +39,32 @@ Only `vcs` has standards today. The mechanism is in place for the other groups.
 
 ## Start
 
-<img src="./assets/core/start.svg" alt="Start: install the plugin with /plugin marketplace add kiitdev/kiit and /plugin install kiit@kiit-dev, then run /kiit:init once from the folder that holds your repos. It reads each repo, configures your kiit.json, shows what it would write, and writes nothing until you confirm. It adds a _kiit folder and .claude/kiit/kiit.json to the workspace." width="100%" />
+<img src="./assets/core/start.svg" alt="Start: install the plugin with /plugin marketplace add kiitdev/kiit and /plugin install kiit@kiitdev, then run /kiit:init once from the folder that holds your repos. It reads each repo, configures your kiit.json, shows what it would write, and writes nothing until you confirm. It adds a _kiit folder and .claude/kiit/kiit.json to the workspace." width="100%" />
 
 ### Install
 
 ```
 /plugin marketplace add kiitdev/kiit
-/plugin install kiit@kiit-dev
+/plugin install kiit@kiitdev
 ```
 
 ### Update
 
 ```
-/plugin marketplace update kiit-dev
+/plugin marketplace update kiitdev
+/plugin update kiit@kiitdev
 /reload-plugins
 ```
+
+### Uninstall
+
+```
+/plugin uninstall kiit@kiitdev
+/plugin marketplace remove kiitdev
+/reload-plugins
+```
+
+Your workspace files stay: `.claude/kiit/kiit.json` and the `_kiit/` folder. Delete them by hand if you no longer want them.
 
 ### Init
 

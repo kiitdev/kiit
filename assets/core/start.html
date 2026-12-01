@@ -28,7 +28,7 @@ const CONFIG = {
   cards: [                                   // top to bottom. A row is a code line, or a key and text
     { icon: "core", title: "Install", sub: "add the plugin from the marketplace", rows: [
       { code: "/plugin marketplace add kiitdev/kiit" },
-      { code: "/plugin install kiit@kiit-dev" },
+      { code: "/plugin install kiit@kiitdev" },
     ] },
     { icon: "config", title: "Init", sub: "run once, from the folder that holds your repos", rows: [
       { code: "/kiit:init" },
@@ -111,7 +111,7 @@ function buildSvg(c) {
   });
   const H = y + 40;
   const bg = kiitBackground(t, W, H);
-  const label = `${c.title}: ${c.sub} Step 1, install: run /plugin marketplace add kiitdev/kiit, then /plugin install kiit@kiit-dev. Step 2, init: run /kiit:init once from the folder that holds your repos. It reads each repo and configures your kiit.json accordingly, shows what it would write, and writes nothing until you confirm. It then adds .claude/kiit/kiit.json and the _kiit folder to the workspace, next to your repos.`;
+  const label = `${c.title}: ${c.sub} Step 1, install: run /plugin marketplace add kiitdev/kiit, then /plugin install kiit@kiitdev. Step 2, init: run /kiit:init once from the folder that holds your repos. It reads each repo and configures your kiit.json accordingly, shows what it would write, and writes nothing until you confirm. It then adds .claude/kiit/kiit.json and the _kiit folder to the workspace, next to your repos.`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
   <defs>
