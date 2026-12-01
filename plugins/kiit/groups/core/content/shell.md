@@ -12,7 +12,7 @@ The rules below keep a skill to the commands that were seen to run without a pro
    - Run in the working directory. Never `git -C`: no rule allows it
 2. The working directory is not a git repo, such as a workspace root with repos in
    subfolders: `cd {project path}` as its own call, then run the commands there.
-   - `{project path}` is `path` from `projects[]` in `kiit.json` (core/content/config.md)
+   - `{project path}` is `path` from `projects[]` in `kiit.json` (core/config/config.md)
    - To check for a repo, run `git rev-parse --is-inside-work-tree`, not `git status`
 3. Read files with the Read tool.
 4. Run a script by its full path, as its own call (core/content/formats.md, Checking).

@@ -5,7 +5,7 @@ left. Adds no scope beyond them.
 
 Read first:
 - core/content/cli.md
-- core/content/config.md
+- core/config/config.md
 - core/content/shell.md
 - flow/content/work-item.md
 - flow/content/status.md
@@ -32,7 +32,7 @@ EXAMPLES:
 
 ## Steps
 1. Help check: print Usage and stop (core/content/cli.md).
-2. Find the workspace and read `kiit.json` (core/content/config.md).
+2. Find the workspace and read `kiit.json` (core/config/config.md).
 3. Check the group folder: `ls -d _kiit/flow/items`, as one call from the root.
    - Missing: `error: _kiit/flow/items not found`, then `/kiit:init`, and stop
 4. Resolve the work item and tell the user which (flow/content/work-item.md).

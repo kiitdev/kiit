@@ -10,7 +10,7 @@ Read first:
 
 ## Before the edit
 After the hand-off check, and before any edit:
-1. Read effective `standards.vcs` (core/content/config.md).
+1. Read effective `standards.vcs` (core/config/config.md).
 2. Not a GitHub project, or `gh` missing: `error: --auto needs GitHub and gh`, and stop.
 3. Create the branch (core/content/branch.md), in the branch format, off the base branch.
    - The branch exists: `error: branch {name} exists`, and stop. Nothing is asked

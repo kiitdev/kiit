@@ -2,8 +2,8 @@
 
 The workspace config for the kiit plugin, at `.claude/kiit/kiit.json`. A full example is in
 [`kiit.example.json`](kiit.example.json). This page is the schema of the keys the workspace
-owns: `tickets`, `resources` and `projects`. The rules skills follow are in
-`plugins/kiit/groups/core/content/config.md`.
+owns: `tickets`, `resources` and `projects`. The rules skills follow, and the errors, are in
+[`config.md`](config.md).
 
 | Key | Type | Required | Holds |
 |---|---|---|---|
@@ -31,6 +31,10 @@ an optional default project under it. Each entry needs a unique `name`.
 | `url` | string | `jira`, `linear`, `other` | `https://gitlab.com` for `gitlab` | `gitlab`: the host. The rest: the base link that an id is added to | `"https://acme.atlassian.net/browse"` |
 | `project` | string | no | none | The default issue project: a repo, or a Jira or Linear key. A kiit project can override it with `ticketProject` | `"BILL"` |
 
+```json
+{ "name": "bill", "type": "jira", "url": "https://acme.atlassian.net/browse", "project": "BILL" }
+```
+
 A ticket link:
 
 | `type` | Link |
@@ -53,6 +57,10 @@ A named pointer to something a skill may read. Skills ask for a resource by name
 | `url` | string | one of `path`, `url` | none | A link to a page or board | `"https://github.com/orgs/acme/projects/1"` |
 | `purpose` | string | yes | none | One line on what it is for | `"Engineering standards for all repos"` |
 
+```json
+{ "name": "standards", "path": "./docs/standards", "purpose": "Engineering standards for all repos" }
+```
+
 ## projects
 A kiit project is a repo or folder that work is done in. It is not the same as a ticket
 system's project: `projects[]` here is a kiit project, `tickets[].project` is an issue project.
@@ -63,22 +71,12 @@ system's project: `projects[]` here is a kiit project, `tickets[].project` is an
 | `path` | string | yes | none | The project folder, relative to the workspace root | `"./api"` |
 | `aliases` | list of strings | no | none | Short names that can be typed instead of `name` | `["backend"]` |
 | `tickets` | string | with two or more ticket entries | the only entry | The `name` of a ticket system | `"work"` |
-| `ticketProject` | string | no | the entry's `project`, else `name` | The issue project, when it differs from the entry's | `"billing-api"` |
+| `ticketProject` | string | no | the entry's `project`, else `name` (`github` and `gitlab` only) | The issue project for a bare ticket number, when it differs from the entry's. `jira`, `linear` and `other` need it, or a `project` on the entry | `"billing-api"` |
 | `baseBranch` | string | no | `standards.vcs.baseBranch`, then `auto` | This project's base branch | `"develop"` |
 
-The issue project for a bare ticket number is `ticketProject`, else the entry's `project`,
-else the project's `name`. The `name` step applies to `github` and `gitlab` only. A `jira`,
-`linear` or `other` entry with no `project` and no `ticketProject` is an error.
-
-## Errors
-| When | Error |
-|---|---|
-| A name or alias used twice in a list | `error: duplicate {list} name '{x}'` |
-| `tickets` missing, with two or more entries | `error: project '{p}' has no tickets` |
-| `tickets` names no entry | `error: unknown tickets name '{x}'` |
-| No issue project for a bare number | `error: no ticket project for '{p}' in '{t}'` |
-| A resource with both or neither of `path` and `url` | `error: resource '{x}' has both path and url`, or `has no path or url` |
-| A resource with no `purpose` | `error: resource '{x}' has no purpose` |
+```json
+{ "name": "api", "path": "./api", "tickets": "work", "ticketProject": "billing-api", "baseBranch": "develop" }
+```
 
 ## Known gaps
 - The `vcs` skills (`vcs-branch`, `vcs-pr`) work with GitHub only. A `gitlab` ticket can

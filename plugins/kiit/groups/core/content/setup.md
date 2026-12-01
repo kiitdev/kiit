@@ -5,7 +5,7 @@ these rules. The group's own file says only what that group needs.
 
 ## Where
 1. A group's stored files live in `{workspace}/_kiit/{group}/`, named after the group.
-   - `{workspace}` is the workspace root (core/content/config.md)
+   - `{workspace}` is the workspace root (core/config/config.md)
    - The name `_kiit` is fixed. There is no setting and no per-group path
 2. A group owns only its own folder. It never writes into another group's folder.
 3. A thing two groups share goes in `_kiit/core/`.
