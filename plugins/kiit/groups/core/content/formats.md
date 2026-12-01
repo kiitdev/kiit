@@ -1,7 +1,7 @@
 # VCS formats
 
 The rules for branch names and PR titles. The values are the effective `standards.vcs`
-(core/content/config.md).
+(core/config/config.md).
 
 ## Types
 `types` is the one list for branches and PR titles.

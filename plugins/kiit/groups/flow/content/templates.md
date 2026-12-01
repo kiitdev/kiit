@@ -5,7 +5,7 @@ The files `begin` and `go` write when they create a work item.
 ## 01-change.md
 Fill the sections from what was given, tidied, with no new scope.
 1. Title: the ticket title, else the description in short, else `ticket {id}`.
-2. Ticket: the URL, or the system's link for the id (core/content/config.md).
+2. Ticket: the URL, or the system's link for the id (core/config/kiit-json.md).
    Link it, don't copy it.
 3. Keep every limit (no X, must Y, don't change Z) in the user's words.
 4. A section with nothing given stays empty. Its comment says what it holds.

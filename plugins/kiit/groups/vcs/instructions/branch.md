@@ -4,7 +4,7 @@ Create a branch from a ticket or a name, off an up-to-date base. It never pushes
 
 Read first:
 - core/content/cli.md
-- core/content/config.md
+- core/config/config.md
 - core/content/shell.md
 - core/content/formats.md
 - core/content/branch.md
@@ -35,7 +35,7 @@ EXAMPLES:
 
 ## Steps
 1. Help check: print Usage and stop (core/content/cli.md).
-2. Find the workspace, and read effective `standards.vcs` (core/content/config.md).
+2. Find the workspace, and read effective `standards.vcs` (core/config/config.md).
 3. Read the arguments (core/content/cli.md): type, ticket or name, `--base-branch`.
 4. Infer a missing type from the ticket, else from the name.
    - A ticket: read `core/content/tickets.md` first

@@ -4,7 +4,7 @@ Create a pull request from the current branch. It never pushes.
 
 Read first:
 - core/content/cli.md
-- core/content/config.md
+- core/config/config.md
 - core/content/shell.md
 - core/content/formats.md
 - core/content/pull-request.md
@@ -34,7 +34,7 @@ EXAMPLES:
 
 ## Steps
 1. Help check: print Usage and stop (core/content/cli.md).
-2. Find the workspace, and read effective `standards.vcs` (core/content/config.md).
+2. Find the workspace, and read effective `standards.vcs` (core/config/config.md).
 3. Pick the base branch (core/content/formats.md), then gather the context.
    - `git status` (never `-uall`)
    - `git log {base}..HEAD` and `git diff {base}...HEAD`

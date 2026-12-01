@@ -5,7 +5,7 @@ it. It writes no design, phases or status. A change that needs a design is hande
 
 Read first:
 - core/content/cli.md
-- core/content/config.md
+- core/config/config.md
 - core/content/shell.md
 - core/content/tickets.md
 - flow/content/intake.md
@@ -39,7 +39,7 @@ EXAMPLES:
 
 ## Steps
 1. Help check: print Usage and stop (core/content/cli.md).
-2. Find the workspace and read `kiit.json` (core/content/config.md). Take the flags out.
+2. Find the workspace and read `kiit.json` (core/config/config.md). Take the flags out.
 3. Check the group folder: `ls -d _kiit/flow/items`, as one call from the root.
    - Missing: `error: _kiit/flow/items not found`, then `/kiit:init`, stop
 4. Identify the change: project, type, and ticket or description (flow/content/intake.md).

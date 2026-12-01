@@ -4,7 +4,7 @@ Lists the flow skills. It keeps no help text of its own.
 
 Read first:
 - core/content/cli.md
-- core/content/config.md
+- core/config/config.md
 - core/content/shell.md
 
 ## Usage
@@ -16,7 +16,7 @@ USAGE: /kiit:flow-help
 
 ## Steps
 1. Help check: print Usage and stop (core/content/cli.md).
-2. Find the workspace and read `.claude/kiit/kiit.json` (core/content/config.md).
+2. Find the workspace and read `.claude/kiit/kiit.json` (core/config/config.md).
    - Missing: `error: .claude/kiit/kiit.json not found`, then `/kiit:init`, and stop
 3. Check the group folder: `ls -d _kiit/flow`, as one call from the workspace root.
    - Missing: `error: _kiit/flow not found`, then `/kiit:init`, and stop
