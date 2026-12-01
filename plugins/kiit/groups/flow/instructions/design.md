@@ -9,6 +9,7 @@ Read first:
 - core/content/shell.md
 - core/content/tickets.md
 - flow/content/work-item.md
+- flow/content/writing.md
 - flow/content/design.md
 - flow/content/phases.md
 - flow/content/status.md
@@ -57,7 +58,7 @@ EXAMPLES:
    - Don't decide it from the risk. The user can move up to Focus later
 9. Settle anything unclear yourself. Don't stop to ask.
    - Take the simplest reading that fits `01-change.md`
-   - Write the answer under each question in `01-change.md` as `- Answer:`
+   - Move each settled question to `## Notes` in `01-change.md` as one line
    - Write other assumptions under `## Assumptions` in `02-design.md`
 10. Write `02-design.md` (flow/content/design.md), `03-phases.md` (flow/content/phases.md)
     and `_status.md` (flow/content/status.md), with every step `todo`.
@@ -69,8 +70,8 @@ EXAMPLES:
     - An assumption nobody checked: suggest `/kiit:flow-research`
 
 ## Rules
-1. Write only inside the work item folder. The only change to `01-change.md` is an
-   `- Answer:` under a question.
+1. Write only inside the work item folder. The only change to `01-change.md` is a
+   settled question moved from `## Questions` to `## Notes`.
 2. Add no scope beyond `01-change.md`.
 3. The user can chat about the design after the report. Chat writes nothing.
    - To change the design, run `/kiit:flow-revise`, which records the change

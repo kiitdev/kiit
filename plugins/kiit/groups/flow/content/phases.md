@@ -15,6 +15,7 @@ skills address them by number. Only `design` and `revise` edit this file.
 2.1 {step}
 ```
 End each phase with a step for its tests. If it needs none, say why.
+Write each step as a short imperative line, about 90 characters or fewer.
 
 ## Parts
 A part names phases or steps. `update` takes one.

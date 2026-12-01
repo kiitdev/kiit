@@ -24,7 +24,8 @@
     { "name": "billing", "path": "./billing", "tickets": "bill" }
   ],
   "standards": {
-    "vcs": { "types": ["feat", "fix", "docs", "hotfix"] }
+    "vcs": { "types": ["feat", "fix", "docs", "hotfix"] },
+    "writing": { "guide": "./docs/our-writing.md" }
   },
   "groups": {
     "flow": {

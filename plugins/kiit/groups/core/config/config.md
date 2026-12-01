@@ -1,6 +1,6 @@
 # Workspace and config
 
-What skills do with `kiit.json`. The keys and their fields are in core/config/kiit-json.md.
+What skills do with `kiit.json`. The keys and fields are in core/config/kiit-json.md.
 
 ## Where
 The workspace root is the nearest folder, from the working directory upward, that
@@ -27,6 +27,16 @@ applied on top by the rule below. Steps say "effective `standards.vcs`" for it, 
 3. A key that is missing keeps its default.
 
 A skill may read another group's `standards.*`, never its `groups.*`.
+
+## Paths
+A path is relative to the file that holds it.
+1. In `kiit.json`: relative to the workspace root, as every path there is.
+2. In a plugin `standards.json` or `settings.json`: relative to the groups folder.
+
+The effective value comes from one file, so its base is known.
+No `..` and no absolute path: `error: {path} is outside the workspace`.
+A path that is set and not found: `error: {path} not found`, then `valid: {the default}`.
+An example is `standards.writing.guide`. The default is in `core/standards.json`.
 
 ## Errors
 | When | Error |
