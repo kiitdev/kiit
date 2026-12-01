@@ -38,6 +38,18 @@ No `..` and no absolute path: `error: {path} is outside the workspace`.
 A path that is set and not found: `error: {path} not found`, then `valid: {the default}`.
 An example is `standards.writing.guide`. The default is in `core/standards.json`.
 
+## Choosing the project
+How a skill picks the project it works in. A project name or alias that is given wins.
+Otherwise, in this order:
+1. **Ticket URL.** The project whose ticket system `owner` and issue project match it.
+   - The issue project is `ticketProject`, else the entry's `project`, else `name`
+2. **Working directory.** The project whose `path` holds it.
+3. **One project.** With exactly one entry in `projects[]`, that one.
+4. **None.** The rule gives no project. The skill asks, or ends with an `error:`.
+
+Print the choice in one line, with its source: `project: kiit (ticket URL)`.
+Then run git in the project: `cd {path}` as its own call (core/content/shell.md).
+
 ## Errors
 | When | Error |
 |---|---|

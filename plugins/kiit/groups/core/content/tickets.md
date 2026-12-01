@@ -5,7 +5,8 @@ Used by every skill that takes a ticket. The ticket systems are in `kiit.json` (
 ## What counts as a ticket
 1. A ticket is one token: `1234`, `#1234`, `ABC-123` or an issue URL.
 2. For a URL the id is the last path segment. Anything else is a description or a name.
-3. A bare number needs a project: the one given, else the one you are in.
+3. A bare number needs a project: the one given, else the one chosen
+   (core/config/config.md, Choosing the project).
    - Its ticket system is the project's `tickets`, and its issue project is in
      core/config/kiit-json.md (projects)
 

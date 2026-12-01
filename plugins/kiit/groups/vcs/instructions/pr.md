@@ -37,20 +37,23 @@ EXAMPLES:
 ## Steps
 1. Help check: print Usage and stop (core/content/cli.md).
 2. Find the workspace, and read effective `standards.vcs` (core/config/config.md).
-3. Pick the base branch (core/content/formats.md), then gather the context.
+3. Choose the project (core/config/config.md, Choosing the project).
+   - Print it: `project: kiit (working directory)`
+   - None: ask which, and list the project names. Never guess
+4. Pick the base branch (core/content/formats.md), then gather the context.
    - `git status` (never `-uall`)
    - `git log {base}..HEAD` and `git diff {base}...HEAD`
    - Whether the branch tracks a remote and is up to date
    - Run each command on its own
-4. Stop and say so when the branch is not pushed or is behind its remote. Never push.
-5. A PR already exists for the branch: print its URL, stop (core/content/pull-request.md).
-6. Read every commit in the range, then write the title (core/content/formats.md).
+5. Stop and say so when the branch is not pushed or is behind its remote. Never push.
+6. A PR already exists for the branch: print its URL, stop (core/content/pull-request.md).
+7. Read every commit in the range, then write the title (core/content/formats.md).
    - Type: the argument, else the branch prefix, else the changes
    - Check it with `core/scripts/check-format.sh`. It fails: fix, check again
-7. Write the body, link the ticket, and create the PR (core/content/pull-request.md).
+8. Write the body, link the ticket, and create the PR (core/content/pull-request.md).
    - Add `--draft` when asked
    - `--partial`: write `Refs`, not `Fixes`, so merging does not close the ticket
-8. Print the PR URL.
+9. Print the PR URL.
 
 ## Rules
 1. Read-only git, and `gh pr create`. Never push, commit or edit the branch.
