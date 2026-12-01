@@ -194,6 +194,7 @@ what the flow skills use                      review = { baseline: "standards", 
 | 23 | Who writes it | decided | `init` is a global skill with its instructions in `core`. It writes `tickets` and `projects`, and no `resources` or defaults. It infers what it can, such as projects from the git repos and a ticket system's type and owner from the remote (read-only git), and asks only for a confirmation, or for the ticket system of a project that has none. Resources are added by users. Developers edit `kiit.json` themselves to change their own settings, now and then. Every other skill only reads it. | `init` adds a project, and a developer sets `groups.flow.review` by hand |
 | 24 | No secrets | decided | `kiit.json` holds no tokens or passwords, because it can be committed. It names where a secret comes from, never the secret. This covers every `url`. | a ticket system entry has a `url`, not a token |
 | 52 | Overrides don't break skills | decided | A setting or a pointer is added only where a workspace can change it without breaking another skill. A file other skills read keeps its shape. A path is relative to the file that holds it: the workspace root in `kiit.json`, the groups folder in a plugin file. No `..` and no absolute path. | `standards.writing.guide` can be swapped. `03-phases.md` can't |
+| 55 | Type names | decided | The one list is `standards.vcs.types`, with `aliases`. Every group that needs a type reads the effective value as data, and never keeps its own list. A type list in a Usage block shows the defaults. | `go` and `begin` read the effective list, and their Usage lists `feat fix build ...` as defaults |
 
 ## CLI feel
 
@@ -228,7 +229,7 @@ Next: /kiit:flow-verify
 
 | # | Lede | Status | Description | Example |
 |---|---|---|---|---|
-| 25 | Man-page Usage block | decided | Caps headers, two blank lines between sections, colons aligned. | `USAGE:`, `ARGUMENTS:`, `EXAMPLES:` |
+| 25 | Man-page Usage block | decided | Caps headers, two blank lines between sections, colons aligned. Examples live in the Usage block, under `EXAMPLES:`. The front matter has no `examples` field, and unknown fields are ignored. | `USAGE:`, `ARGUMENTS:`, `EXAMPLES:` |
 | 26 | Argument notation | decided | `{x}` is required and `[x]` is optional. Each line reads `name : Required\|Optional : description`. It documents the arguments for people and for `help`, and is not a strict parser, since the model also reads the user's wording. | `[type]  : Optional : feat fix build ...` |
 | 27 | Help handling | decided | `help`, `-h`, `-help` and `--help` print the Usage block and stop. The check is step 1 of every skill (item 12), so nothing else is read first. | `/kiit:flow-go --help` |
 | 28 | Error format | decided | `error: {what}`, then `valid: {choices}` when the set is fixed. | `error: cannot infer type` / `valid: feat fix ...` |
@@ -290,7 +291,7 @@ verify: lint pass
 
 | # | Lede | Status | Description | Example |
 |---|---|---|---|---|
-| 38 | Decide or ask | todo | Decide when the choice is reversible and inside the change. Ask when it changes the result or cannot be undone. Whatever a skill decides, it prints in one line, so the user can step in. A skill that is told not to ask records the assumption instead. | `project: api, type: fix, anchor: ...` is printed. An ambiguous project is asked |
+| 38 | Decide or ask | decided | Decide when the choice is reversible and inside the change. Ask when it changes the result or cannot be undone. Whatever a skill decides, it prints in one line, so the user can step in. A skill that is told not to ask records the assumption instead. A skill that only writes a plan, such as `design`, settles unclear points itself and records each one as an assumption. | `project: api, type: fix, anchor: ...` is printed. An ambiguous project is asked |
 | 39 | Honest reporting | todo | A failed check is failed, a skipped check is skipped, and "no check found" is never a pass. | `no check found` |
 | 43 | Shell calls | decided | A skill runs one command per call where it can, and avoids what prompted in testing: `git -C`, loops and `$(...)`. `cd` goes in its own call. Files are read with the Read tool. The rules are in `core/content/shell.md`. | `cd {project path}`, then `git branch --list ...` as a separate call |
 
@@ -314,7 +315,6 @@ Start with solid defaults, make them yours.
 | Items | Conflict |
 |---|---|
 | S1 in `SECURITY.md` and `update-1` item 6 | No git writes, against a `vcs` group that creates branches |
-| 38 and `update-1` item 5 | Decide or ask, against `flow-design` step 7 saying not to ask |
 
 ## Ideas for later
 
