@@ -8,6 +8,7 @@ Read first:
 - core/config/config.md
 - core/content/shell.md
 - flow/content/work-item.md
+- flow/content/writing.md
 - flow/content/status.md
 - flow/content/review.md
 - flow/content/verify-checks.md

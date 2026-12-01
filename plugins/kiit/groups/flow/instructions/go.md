@@ -10,6 +10,7 @@ Read first:
 - core/content/tickets.md
 - flow/content/intake.md
 - flow/content/work-item.md
+- flow/content/writing.md
 - flow/content/checks.md
 
 ## Usage

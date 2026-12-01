@@ -9,7 +9,8 @@ Fill the sections from what was given, tidied, with no new scope.
    Link it, don't copy it.
 3. Keep every limit (no X, must Y, don't change Z) in the user's words.
 4. A section with nothing given stays empty. Its comment says what it holds.
-5. Anything unclear goes under Questions.
+5. Anything unclear goes under Questions. Only open questions stay there.
+6. Write it by flow/content/writing.md: short lines, one idea each.
 
 ```markdown
 # {type}: {title}
@@ -21,13 +22,13 @@ Fill the sections from what was given, tidied, with no new scope.
 - **Created:** {YYYY-MM-DD}
 
 ## Requirements
-<!-- Description: the full requirements, with constraints in the user's words. Ticket: leave empty, the ticket is the source of truth. -->
+<!-- Description: requirements and limits, in the user's words. Ticket: leave empty. -->
 
 ## Acceptance criteria
-<!-- How we know it is done. One checkable statement per line. A description with none given: write one to three from it. -->
+<!-- How we know it is done. One checkable line each. None given: write one to three. -->
 
 ## References
-<!-- Existing code or docs to follow, one per line: the path, and why. -->
+<!-- Code or docs to follow, one per line: the path, and why. -->
 
 ## Scope
 <!-- Where the change may go: files and modules, and what stays untouched. -->
@@ -39,10 +40,10 @@ Fill the sections from what was given, tidied, with no new scope.
 <!-- Sample input and output the change must match. -->
 
 ## Questions
-<!-- Anything unclear -->
+<!-- Open questions only -->
 
 ## Notes
-<!-- Context that is not in the ticket. Build and test commands and conventions come from CLAUDE.md or AGENTS.md -->
+<!-- Context not in the ticket. Settled questions go here, one line each. -->
 ```
 
 ## _history.md

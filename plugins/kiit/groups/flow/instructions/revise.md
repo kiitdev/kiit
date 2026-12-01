@@ -8,6 +8,7 @@ Read first:
 - core/config/config.md
 - core/content/shell.md
 - flow/content/work-item.md
+- flow/content/writing.md
 - flow/content/design.md
 - flow/content/phases.md
 - flow/content/status.md
@@ -63,7 +64,7 @@ EXAMPLES:
 
 ## Rules
 1. Write only inside the work item folder.
-   - The only change to `01-change.md` is an `- Answer:` under a question
+   - The only change to `01-change.md` is a settled question moved to `## Notes`
    - The only change to `04-review.md` is its `## Response`
    - `_research.md` is read only here. New research is `/kiit:flow-research`
 2. Add no scope beyond what the text, the review or the blocked step asks for.

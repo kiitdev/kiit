@@ -19,6 +19,13 @@ owns: `tickets`, `resources` and `projects`. The rules skills follow, and the er
 a key there replaces the default for that key, whole, one level below
 `standards.{area}` and `groups.{group}`. There is no merging.
 
+One standard points to a file: `standards.writing.guide`, the writing guide skills follow.
+Its default is `core/content/writing.md`. A path here is relative to the workspace root:
+
+```json
+{ "standards": { "writing": { "guide": "./docs/our-writing.md" } } }
+```
+
 ## tickets
 A ticket system is an account (a GitHub organization, a GitLab group, a Jira site), with
 an optional default project under it. Each entry needs a unique `name`.
