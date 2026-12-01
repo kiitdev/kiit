@@ -18,6 +18,8 @@ A bare link only mentions an issue. A closing keyword closes it on merge.
 2. A GitHub issue of this repo: `Fixes #{n}`. Of another repo: `Fixes {owner}/{repo}#{n}`.
 3. Several issues: one `Fixes` line each.
 4. No issue, or another system such as `ABC-123`: write the link as given, no `Fixes`.
+5. `--partial`: the PR is part of the ticket. Write `Refs` instead of `Fixes` on each
+   line of 2 and 3, so merging leaves the issue open. `go --auto` never passes it.
 
 ## Create
 `gh pr create --base {base} --title "{title}" --body-file {file}`, with `--draft` when asked.
